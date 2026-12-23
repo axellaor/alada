@@ -1,19 +1,38 @@
-# ALADA · vuelo diario
+# Alada 🪶
 
-En GitHub Pages selecciona la rama `main` y la carpeta `/docs` en Settings → Pages → Deploy from a branch. El único archivo de juego necesario es `docs/index.html`. Funciona sin API, cuentas ni claves. Conserva los créditos de datos en Ayuda y la licencia VT323 al final del HTML.
+Alada es un juego diario de preguntas abiertas en el navegador, inspirado en Krillion y pensado para los amantes de la ornitología.
 
-## Servicio social opcional
+El objetivo es alcanzar los **7.000 metros** en siete rondas. Si te piden un ave rapaz, ¿te quedas con el buitre leonado o te arriesgas con el elanio común? Cuanto menos habitual sea tu respuesta, más alto volarás.
 
-Probado con Node 26.12.1, sin módulos externos. En Git Bash desde la raíz:
+## 🎮 [Jugar a Alada](https://axellaor.github.io/alada/)
 
-```sh
-LOCAL=1 node api/server.mjs
-```
+## ✨ Características principales
 
-Abre http://127.0.0.1:8787/ . En producción, sirve `api/server.mjs` desde un servicio Node con HTTPS y volumen persistente para SQLite. `DB` es la ruta de la base, `PORT` el puerto, `HOST` la interfaz (por defecto 127.0.0.1), `SITE` el origen exacto sin ruta, por ejemplo `https://usuario.github.io`. No habilites `LOCAL` en producción. Sustituye `const PUBLIC_API='';` en `docs/index.html` por la URL HTTPS de la API sin barra final. No publiques la base ni secretos. Verifica GET /stats y GET /rank. Antes de abrirlo al público, configura límites de peticiones en el proxy, revisa las condiciones de reutilización de datos y publica el aviso de privacidad aplicable.
+* **📅 Modo diario:** siete preguntas iguales para todos, 25 segundos por ronda y un solo intento al día.
+* **🔁 Modo libre:** practica sin reloj tantas veces como quieras.
+* **📖 Cuaderno de campo:** descubre hasta 464 especies y guarda una ficha por cada ave que aciertes.
+* **🗓️ Archivo:** juega los retos de los últimos 14 días sin afectar a tu racha.
+* **📊 Estadísticas:** consulta tus aciertos, tu récord y tu racha. Comparte tu resultado sin desvelar las respuestas.
+* **🌍 Idiomas:** castellano, catalán, gallego y euskera. También puedes responder con nombres científicos.
 
-El día cambia según Europe/Madrid. La clasificación recibe, solo por decisión del jugador, un identificador aleatorio, la fecha y siete pares pregunta/especie (null si se pasa). El servidor recalcula la puntuación y conserva un resumen diario seudónimo, votos agregados y un código público. No recibe lo tecleado. El límite es por identificador local; no es una competición con protección contra trampas. El código local de comparación es autodeclarado. La tabla muestra los primeros 100 resultados del día. El archivo son 14 jornadas de práctica sin puntuación pública.
+## 🪶 ¿Cómo se juega?
 
-Para cada pregunta, el cliente y el servidor mezclan el centro del quintil iNaturalist y el percentil inverso de frecuencia de respuestas anteriores (rango medio en empates), con peso comunitario `0.7*n/(n+50)`. Los votos de hoy no alteran las puntuaciones de hoy. Si no hay datos se usa iNaturalist. El servidor prevalece si la partida empezó sin conexión. `api/catalog.json` es la tabla precalculada de identificadores y niveles base del mismo catálogo: debes regenerarla al modificar la baraja.
+1. Pulsa **Alzar el vuelo** y lee la pregunta.
+2. Escribe el nombre de una especie y pulsa **Intro** o **Enviar**. Si no se reconoce, puedes probar otra mientras quede tiempo.
+3. Descubre cuánto has subido y qué otras aves podrías haber elegido.
 
-Idiomas: castellano, catalán, gallego y euskera. Las letras se evalúan respecto al nombre en castellano para que el reto sea igual. Los nombres sin traducción muestran el científico. Fuentes: iNaturalist (incluida locale=eu), AVONET, EltonTraits y SEO/BirdLife; detalles y enlaces en Cómo jugar. Revisar traducciones con hablantes antes de presentar la versión como definitiva.
+| Calidad | Puntos | Ascenso |
+| --- | ---: | ---: |
+| 🟦 Común | 10 | 100 m |
+| 🟩 Poco habitual | 25 | 250 m |
+| 🟨 Singular | 45 | 450 m |
+| 🟧 Rara | 70 | 700 m |
+| 🟪 Excepcional | 100 | 1.000 m |
+
+La calidad depende de la pregunta. La versión de GitHub Pages usa las observaciones de iNaturalist en España como referencia. El progreso se guarda en tu navegador, sin necesidad de crear una cuenta.
+
+## 📚 Fuentes y créditos
+
+Datos de iNaturalist, AVONET, EltonTraits y SEO/BirdLife. Encontrarás las referencias en **Cómo jugar → Fuentes**. La fuente VT323 y su licencia están incluidas en el juego.
+
+[Configuración del servidor opcional y la clasificación](SERVIDOR.md)
