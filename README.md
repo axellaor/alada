@@ -1,4 +1,4 @@
-# Alada 🪶
+# Alada 🦅
 
 Alada es un juego diario de preguntas abiertas en el navegador, inspirado en Krillion y pensado para los amantes de la ornitología.
 
